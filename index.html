@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Júlia Moreira — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --mid: #444;
+    --soft: #888;
+    --rule: #e0e0e0;
+    --accent: #1a6b3a;
+    --accent-light: #e8f5ee;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --page-w: 900px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Outfit', sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+  }
+
+  .page {
+    max-width: var(--page-w);
+    margin: 48px auto;
+    background: var(--white);
+    box-shadow: 0 2px 40px rgba(0,0,0,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 52px 60px 40px;
+    border-bottom: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+
+  .header-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+
+  .header-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-top: 10px;
+  }
+
+  .header-contact {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .header-contact a,
+  .header-contact span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--mid);
+    text-decoration: none;
+    display: block;
+  }
+
+  .header-contact a:hover { color: var(--accent); }
+
+  /* ── BODY LAYOUT ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+  }
+
+  .main {
+    padding: 36px 40px 44px 44px;
+    border-right: 1.5px solid var(--rule);
+  }
+
+  .sidebar {
+    padding: 44px 36px 52px 36px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 44px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp { margin-bottom: 28px; }
+  .exp:last-child { margin-bottom: 0; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 1px;
+  }
+
+  .exp-company {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--soft);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .exp-role {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 14.5px;
+    color: var(--mid);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 1px;
+  }
+
+  /* ── PROJECTS (entrepreneurship) ── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .project-card {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 7px 10px;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .visit-icon {
+    font-size: 9px;
+    color: var(--accent);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .project-card:hover .visit-icon {
+    opacity: 1;
+  }
+
+  .project-card-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .project-card-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.4;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar .section-label { font-size: 9.5px; }
+
+  /* Skills */
+  .skill-group { margin-bottom: 16px; }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--soft);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 3px 7px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  .tag.dark {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .tag.orange {
+    background: #fff3e8;
+    color: #c45c00;
+  }
+
+  /* Education */
+  .edu { margin-bottom: 14px; }
+
+  .edu-school {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .edu-degree {
+    font-size: 11px;
+    color: var(--mid);
+    margin-top: 2px;
+  }
+
+  .edu-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+
+  /* Languages */
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 11.5px;
+  }
+
+  .lang-row:last-child { border-bottom: none; }
+
+  .lang-name { font-weight: 500; }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--soft);
+  }
+
+  /* Certifications */
+  .cert {
+    font-size: 11px;
+    color: var(--mid);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.6;
+  }
+
+  .cert:last-child { border-bottom: none; }
+
+  .cert strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 11.5px;
+    margin-bottom: 1px;
+  }
+
+  /* Summary */
+  .summary {
+    font-size: 16px;
+    color: var(--mid);
+    line-height: 1.75;
+    border-left: 3px solid var(--accent);
+    padding-left: 18px;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="header-name">Júlia <em>Moreira</em></div>
+      <div class="header-title">Full-Stack Engineer · AI-Augmented · 0-to-1 Builder</div>
+    </div>
+    <div class="header-contact">
+      <span>Curitiba, PR — Brazil</span>
+      <a href="mailto:juliamoreira726@gmail.com">juliamoreira726@gmail.com</a>
+      <a href="tel:+5549991918203">+55 (49) 99191-8203</a>
+      <a href="https://linkedin.com/in/julia-cristina-moreira" target="_blank">linkedin.com/in/julia-cristina-moreira</a>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+
+      <!-- SUMMARY -->
+      <p class="summary">
+        0-to-1 engineer with a data-driven mindset. I design, build, and ship — augmented by AI, grounded in research, and obsessed with solving the right problem fast.
+      </p>
+
+      <!-- EXPERIENCE -->
+      <section class="section">
+        <div class="section-label">Experience</div>
+
+        <!-- Entrepreneur -->
+        <div class="exp">
+          <div class="exp-header">
+            <span class="exp-company">Independent — Webdesign &amp; Product</span>
+            <span class="exp-date">Mar 2026 — Present</span>
+          </div>
+          <div class="exp-role">Entrepreneur · Full-Stack Developer</div>
+          <ul class="exp-bullets">
+            <li>Designed, built, and launched 4 production websites from scratch — end-to-end, from concept to live URL.</li>
+            <li>Built process automation flows that eliminate repetitive manual work for clients and end users (payments, notifications, data sync).</li>
+            <li>Applied vibe-coding and rapid prototyping to validate ideas fast and ship working products in days, not months.</li>
+            <li>Implemented AI-powered features (RAG, automation pipelines) embedded naturally into web products.</li>
+            <li>Led client engagements end-to-end: discovery, Design Sprint facilitation, UX wireframing, development, and handoff.</li>
+            <li>Responsible for website development and part of the fundraising strategy for two Curitiba-based NGOs: Aujude Patinhas and Instituto Fica Comigo.</li>
+          </ul>
+          <div class="project-grid" style="margin-top:14px;">
+            <a class="project-card" href="https://webmedstudio.vercel.app" target="_blank">
+              <div class="project-card-name">webmedstudio.vercel.app <span class="visit-icon">↗</span></div>
+              <div class="project-card-desc">Web studio for healthcare professionals — landing pages &amp; digital presence.</div>
+            </a>
+            <a class="project-card" href="https://rifanopix.online" target="_blank">
+              <div class="project-card-name">rifanopix.online <span class="visit-icon">↗</span></div>
+              <div class="project-card-desc">Automated Pix-based raffle platform with instant wallet withdrawals.</div>
+            </a>
+            <a class="project-card" href="https://fadamadrinha.app.br" target="_blank">
+              <div class="project-card-name">fadamadrinha.app.br <span class="visit-icon">↗</span></div>
+              <div class="project-card-desc">Platform connecting animal sponsors with animals in need of care.</div>
+            </a>
+            <a class="project-card" href="https://institutoficacomigo.org.br" target="_blank">
+              <div class="project-card-name">institutoficacomigo.org.br <span class="visit-icon">↗</span></div>
+              <div class="project-card-desc">Digital hub for an animal rescue institute — donations &amp; adoptions.</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ateliware -->
+        <div class="exp">
+          <div class="exp-header">
+            <span class="exp-company">Ateliware</span>
+            <span class="exp-date">Feb 2025 — Feb 2026</span>
+          </div>
+          <div class="exp-role">QA Engineer</div>
+          <ul class="exp-bullets">
+            <li>Translated client needs into acceptance criteria, bridging the gap between what users expected and what was actually being built.</li>
+            <li>Designed and executed UX-focused and automated test suites for web products, catching usability issues before they reached end users.</li>
+            <li>Ran exploratory testing sessions that surfaced edge cases rooted in real user behavior, not just technical specs.</li>
+            <li>Contributed to process improvements that reduced rework cycles and increased team confidence at release.</li>
+          </ul>
+        </div>
+
+        <!-- PhoneTrack -->
+        <div class="exp">
+          <div class="exp-header">
+            <span class="exp-company">PhoneTrack</span>
+            <span class="exp-date">Sep 2023 — Jan 2025</span>
+          </div>
+          <div class="exp-role">Data Analysis Intern</div>
+          <ul class="exp-bullets">
+            <li>Built automated scripts and monitoring bots that replaced manual routines, freeing the team to focus on analysis instead of data wrangling.</li>
+            <li>Delivered commercial dashboards (Power BI) that gave sales and finance teams clear visibility into performance — actionable, not just informational.</li>
+            <li>Extracted and structured large datasets using Python and SQL (BigQuery, Google Colab) to support business decisions.</li>
+            <li>Designed and maintained Airflow automation pipelines, improving reliability and reducing operational overhead.</li>
+          </ul>
+        </div>
+
+        <!-- SIS Innov Tech -->
+        <div class="exp">
+          <div class="exp-header">
+            <span class="exp-company">SIS Innov Tech</span>
+            <span class="exp-date">Oct 2022 — Aug 2023</span>
+          </div>
+          <div class="exp-role">Web Development Intern</div>
+          <ul class="exp-bullets">
+            <li>Helped build a tech talent hunting platform from scratch using Java and Spring Boot — while learning the language on the job.</li>
+            <li>Contributed to Angular frontend adjustments and managed version control via Git and Azure DevOps.</li>
+            <li>Participated in sprint planning and requirements gathering; developed hands-on experience with team leadership and deadline management in an agile environment.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- RECOGNITION & LEADERSHIP -->
+      <section class="section">
+        <div class="section-label">Recognition &amp; Leadership</div>
+        <ul class="exp-bullets">
+          <li><strong>Startup Weekend Winner — Team Lead (2025):</strong> Led a multidisciplinary team that built a micro-savings platform for Brazilians — rounding up purchase cents and automatically setting them aside. Responsible for framing the problem, coordinating the team, and delivering the final pitch.</li>
+          <li><strong>Startup Sprint — Course (2026):</strong> Built a web platform helping Brazilians claim compensation for flight disruptions — from ideation to working prototype. Applied rapid validation and prototyping methodologies throughout.</li>
+          <li><strong>Global Shaper — World Economic Forum (active):</strong> Member of the Curitiba Hub, contributing to local impact initiatives and representing the hub in community projects.</li>
+          <li><strong>Public Speaker:</strong> Comfortable presenting to diverse audiences — from technical teams to investors and public stakeholders. Strong track record of clear, compelling communication under pressure.</li>
+          <li>Research on data clustering with DBSCAN applied to Wi-Sun networks — PUCPR.</li>
+          <li>"Identification of DDoS Attack Vectors and Associated Tools" — IFC Concórdia (scientific fair presenter).</li>
+          <li>Vice President, Chess Club — PUCPR.</li>
+          <li>Honorable Mention, OMIF Mathematics Olympiad 2020 &amp; 2021.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- LANGUAGES -->
+      <section class="section">
+        <div class="section-label">Languages</div>
+        <div class="lang-row">
+          <span class="lang-name">Portuguese</span>
+          <span class="lang-level">Native</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">English</span>
+          <span class="lang-level">Conversational</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Spanish</span>
+          <span class="lang-level">Conversational</span>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section">
+        <div class="section-label">Education</div>
+
+        <div class="edu">
+          <div class="edu-school">Pontifical Catholic University of Paraná</div>
+          <div class="edu-degree">B.S. in Computer Science</div>
+          <div class="edu-date">Graduated 2025</div>
+        </div>
+
+        <div class="edu">
+          <div class="edu-school">Instituto Federal Catarinense</div>
+          <div class="edu-degree">High School + Technical Diploma in Web Computing</div>
+          <div class="edu-date">2019 — 2022</div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section">
+        <div class="section-label">Technical Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Workflow &amp; Tools</div>
+          <div class="skill-tags">
+            <span class="tag orange">Git</span>
+            <span class="tag orange">Azure DevOps</span>
+            <span class="tag orange">Scrum</span>
+            <span class="tag orange">Vibe Coding</span>
+            <span class="tag orange">Process Automation</span>
+            <span class="tag orange">Design Sprint</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Capabilities</div>
+          <div class="skill-tags">
+            <span class="tag">Dashboard Development</span>
+            <span class="tag">Data Extraction &amp; Organization</span>
+            <span class="tag">Website Maintenance</span>
+            <span class="tag">Process Automation</span>
+            <span class="tag">RAG</span>
+            <span class="tag">API Integration</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Data &amp; AI</div>
+          <div class="skill-tags">
+            <span class="tag">BigQuery</span>
+            <span class="tag">Airflow</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">RAG</span>
+            <span class="tag">API Integration</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Databases</div>
+          <div class="skill-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">BigQuery</span>
+            <span class="tag">Relational Modeling</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS & AFFILIATIONS -->
+      <section class="section">
+        <div class="section-label">Certifications &amp; Affiliations</div>
+        <div class="cert">
+          <strong>Startup Weekend Winner</strong>
+          Team Lead — 2025
+        </div>
+        <div class="cert">
+          <strong>Design Sprint Practitioner</strong>
+          Google Ventures methodology — 2025
+        </div>
+        <div class="cert">
+          <strong>Startup Sprint</strong>
+          Course — 2026
+        </div>
+        <div class="cert">
+          <strong>Global Shaper — World Economic Forum</strong>
+          Curitiba Hub — Active member
+        </div>
+      </section>
+
+      <!-- INTERESTS -->
+      <section class="section">
+        <div class="section-label">Interests</div>
+        <div class="skill-tags" style="flex-direction: column; gap: 6px;">
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">Animal welfare &amp; protection</span>
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">Startup culture &amp; innovation sprints</span>
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">Child violence prevention</span>
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">Mathematics</span>
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">AI applied to business</span>
+          <span style="font-size:11px; color:var(--mid); line-height:1.6;">Reading</span>
+        </div>
+      </section>
+
+      <!-- FUTURE PLANS -->
+      <section class="section">
+        <div class="section-label">Future Plans</div>
+        <div class="cert">
+          <strong>Orchestrated AI Agents</strong>
+          Building multi-agent AI systems — coordinated, autonomous pipelines beyond single-model workflows.
+        </div>
+        <div class="cert">
+          <strong>Sales &amp; Business Development</strong>
+          Currently learning and applying directly to own ventures.
+        </div>
+        <div class="cert">
+          <strong>M.S. Behavioral Economics &amp; AI</strong>
+          Targeting a graduate program at the intersection of human decision-making and AI — goal: 2030.
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+</body>
+</html>
